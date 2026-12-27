@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FF BD PANLE SHOP — Official Cloud Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #06b6d4;
+      --accent-dark: #0891b2;
+      --accent-glow: rgba(6, 182, 212, 0.32);
+      --accent-soft: rgba(6, 182, 212, 0.14);
+      --bg-outer: #070a10;
+      --bg-right: #0d1527;
+      --card-bg: rgba(17, 25, 42, 0.9);
+      --input-bg: #080d18;
+      --border: rgba(255, 255, 255, 0.09);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --green: #10b981;
+      --gold: #f59e0b;
+      --bkash: #e2136e;
+      --nagad: #f15a24;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(6, 182, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.09), transparent 35%),
+        var(--bg-outer);
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    #snowCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .portal-shell,
+    .store-page,
+    .topup-page {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Simple Fade & Slide Animation */
+    .page-enter {
+      animation: simpleSlideFade 0.35s ease forwards;
+    }
+
+    @keyframes simpleSlideFade {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Auth Shell */
+    .portal-shell {
+      width: 100%;
+      max-width: 1040px;
+      background: rgba(13, 21, 39, 0.93);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 42% 58%;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px var(--accent-soft);
+    }
+
+    .left-panel {
+      background: linear-gradient(180deg, rgba(11, 17, 30, 0.95) 0%, rgba(9, 14, 26, 0.98) 100%);
+      padding: 36px 32px 24px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .logo-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: radial-gradient(circle at center, #1e293b, #090d16);
+      border: 1.5px solid var(--accent);
+      box-shadow: 0 0 25px var(--accent-glow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+    }
+
+    .logo-box .l-top {
+      font-size: 20px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .logo-box .l-sub {
+      font-size: 8px;
+      font-weight: 700;
+      color: #f8fafc;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .brand-title {
+      font-size: 24px;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .brand-desc {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--text-muted);
+    }
+
+    .left-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .status-online {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .dot-green {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+    }
+
+    .right-panel {
+      padding: 36px 40px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .right-header h2 {
+      font-size: 20px;
+      font-weight: 900;
+    }
+
+    .secure-sub {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .secure-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .theme-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 999px;
+    }
+
+    .theme-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+    }
+
+    .theme-dot.active {
+      border-color: #ffffff;
+      transform: scale(1.15);
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      padding: 11px;
+      border: none;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #061018;
+      box-shadow: 0 4px 16px var(--accent-glow);
+    }
+
+    .input-group {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .input-group input {
+      width: 100%;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 14px 44px 14px 42px;
+      color: var(--text-main);
+      font-size: 13.5px;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-soft);
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .toggle-pw {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .remember-row {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 4px 0 14px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .remember-row input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #061018;
+      font-size: 14.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 8px 24px var(--accent-glow);
+      transition: transform 0.15s ease;
+    }
+
+    .submit-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .auth-msg {
+      margin-top: 12px;
+      font-size: 12.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .auth-msg.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+    }
+
+    .trust-footer {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 20px;
+    }
+
+    .trust-footer a {
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    /* Second & Third Page Shared Frame */
+    .store-page,
+    .topup-page {
+      display: none;
+      width: 100%;
+      max-width: 1060px;
+      min-height: 540px;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      box-shadow: 0 25px 75px rgba(0, 0, 0, 0.75);
+      background:
+        radial-gradient(circle at 50% 30%, rgba(37, 99, 235, 0.28), transparent 65%),
+        linear-gradient(180deg, #091936 0%, #060e20 100%);
+      position: relative;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: rgba(6, 10, 20, 0.78);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(15, 23, 42, 0.78);
+      color: #f8fafc;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pill-balance {
+      background: rgba(9, 19, 38, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .pill-topup {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #090b10;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .hero-banner {
+      min-height: 460px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 20px;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.8vw, 48px);
+      font-weight: 900;
+      color: #facc15;
+      text-shadow: 0 4px 22px rgba(0, 0, 0, 0.85);
+      letter-spacing: 0.6px;
+    }
+
+    .hero-official {
+      font-size: clamp(34px, 5.8vw, 60px);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.75);
+      line-height: 1.05;
+      margin-top: 2px;
+    }
+
+    .hero-sub {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 20px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.82);
+      border: 1px solid rgba(250, 204, 21, 0.55);
+      color: #fde047;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1px;
+    }
+
+    /* Top-Up Page Payment Card */
+    .bd-support-center {
+      width: 100%;
+      max-width: 460px;
+      background: rgba(8, 17, 36, 0.9);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      border-radius: 18px;
+      padding: 24px 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.55);
+    }
+
+    .bd-support-center h4 {
+      font-size: 15px;
+      font-weight: 900;
+      color: #6ee7b7;
+      margin-bottom: 14px;
+      letter-spacing: 0.6px;
+    }
+
+    .pay-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .pay-badge {
+      background: #ffffff;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 13px 10px;
+      font-size: 15px;
+      font-weight: 900;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .pay-badge:hover {
+      transform: translateY(-2px);
+    }
+
+    .pay-badge.bkash { color: #e2136e; }
+    .pay-badge.nagad { color: #f15a24; }
+    .pay-badge.active-method {
+      border-color: #f59e0b;
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.45);
+    }
+
+    /* Payment Form Box (Shared for bKash & Nagad) */
+    .pay-form-box {
+      display: none;
+      text-align: left;
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: 14px;
+      animation: simpleSlideFade 0.25s ease forwards;
+    }
+
+    .pay-form-box.show {
+      display: block;
+    }
+
+    .pay-form-box.bkash-theme {
+      background: rgba(226, 19, 110, 0.1);
+      border: 1px solid rgba(226, 19, 110, 0.45);
+    }
+
+    .pay-form-box.nagad-theme {
+      background: rgba(241, 90, 36, 0.12);
+      border: 1px solid rgba(241, 90, 36, 0.5);
+    }
+
+    .merchant-number-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: #080d18;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .bkash-theme .merchant-number-row {
+      border: 1px solid rgba(226, 19, 110, 0.4);
+    }
+
+    .nagad-theme .merchant-number-row {
+      border: 1px solid rgba(241, 90, 36, 0.45);
+    }
+
+    .bkash-theme .merchant-number-row strong {
+      color: #f472b6;
+      letter-spacing: 0.5px;
+    }
+
+    .nagad-theme .merchant-number-row strong {
+      color: #fb923c;
+      letter-spacing: 0.5px;
+    }
+
+    .copy-btn {
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 5px 10px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .bkash-theme .copy-btn { background: var(--bkash); }
+    .nagad-theme .copy-btn { background: var(--nagad); }
+
+    .quick-amounts {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .amt-chip {
+      background: #080d18;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 7px 4px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .bkash-theme .amt-chip:hover {
+      border-color: var(--bkash);
+      color: #f472b6;
+    }
+
+    .nagad-theme .amt-chip:hover {
+      border-color: var(--nagad);
+      color: #fb923c;
+    }
+
+    .topup-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 5px;
+    }
+
+    .topup-input {
+      width: 100%;
+      background: #080d18;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 9px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .bkash-theme .topup-input:focus { border-color: var(--bkash); }
+    .nagad-theme .topup-input:focus { border-color: var(--nagad); }
+
+    .pay-submit {
+      width: 100%;
+      padding: 11px;
+      border: none;
+      border-radius: 9px;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .bkash-theme .pay-submit {
+      background: linear-gradient(135deg, #e2136e, #be185d);
+    }
+
+    .nagad-theme .pay-submit {
+      background: linear-gradient(135deg, #f15a24, #c2410c);
+    }
+
+    .check-list {
+      list-style: none;
+      font-size: 12.5px;
+      color: #e2e8f0;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 16px;
+      margin-top: 12px;
+    }
+
+    .check-list li::before {
+      content: "✓ ";
+      color: #34d399;
+      font-weight: 900;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 820px) {
+      .portal-shell {
+        grid-template-columns: 1fr;
+      }
+      .left-panel {
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+      .right-panel {
+        padding: 28px 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="snowCanvas"></canvas>
+
+  <!-- First Page: Login / Register -->
+  <div class="portal-shell page-enter" id="authShell">
+    <div class="left-panel">
+      <div>
+        <div class="logo-box">
+          <span class="l-top">FF</span>
+          <span class="l-sub">PANEL</span>
+        </div>
+        <div class="badge-pill">⚡ OFFICIAL CLOUD PORTAL</div>
+        <h1 class="brand-title">FF BD PANLE SHOP</h1>
+        <p class="brand-desc">
+          Automated license engine, Bangladesh wallet & reseller API vault engineered for instant delivery.
+        </p>
+      </div>
+      <div class="left-footer">
+        <span class="status-online"><span class="dot-green"></span> SYSTEM ONLINE</span>
+        <span>v5.8 SHIELD</span>
+      </div>
+    </div>
+
+    <div class="right-panel">
+      <div class="right-header">
+        <div>
+          <h2>FF BD PANLE SHOP</h2>
+          <div class="secure-sub"><span class="secure-dot"></span> SECURE SIGN IN</div>
+        </div>
+        <div class="theme-switcher" title="Switch Theme Color">
+          <span class="theme-dot active" style="background:#06b6d4" onclick="setTheme('#06b6d4','#0891b2', this)"></span>
+          <span class="theme-dot" style="background:#10b981" onclick="setTheme('#10b981','#059669', this)"></span>
+          <span class="theme-dot" style="background:#8b5cf6" onclick="setTheme('#8b5cf6','#6d28d9', this)"></span>
+          <span class="theme-dot" style="background:#ec4899" onclick="setTheme('#ec4899','#be185d', this)"></span>
+          <span class="theme-dot" style="background:#f59e0b" onclick="setTheme('#f59e0b','#d97706', this)"></span>
+        </div>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="tab-btn active" id="tabSignIn" onclick="switchTab('signin')">Sign In</button>
+        <button class="tab-btn" id="tabRegister" onclick="switchTab('register')">Create Account</button>
+      </div>
+
+      <!-- Sign In Form -->
+      <form id="signInForm" onsubmit="handleLogin(event)">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="loginUser" placeholder="Username or Gmail" required />
+        </div>
+
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="loginPass" placeholder="Password" required />
+          <button type="button" class="toggle-pw" onclick="togglePassword('loginPass')">👁</button>
+        </div>
+
+        <label class="remember-row">
+          <input type="checkbox" id="rememberMeLater" />
+          <span>Remember me later</span>
+        </label>
+
+        <button type="submit" class="submit-btn">Sign In to Dashboard →</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="registerForm" class="hidden" onsubmit="handleRegister(event)">
+        <div class="input-group">
+          <span class="input-icon">👤</span>
+          <input type="text" id="regUsername" placeholder="Username" required />
+        </div>
+
+        <div class="input-group">
+          <span class="input-icon">✉️</span>
+          <input type="email" id="regGmail" placeholder="Gmail address (e.g. name@gmail.com)" required />
+        </div>
+
+        <div class="input-group">
+          <span class="input-icon">🔒</span>
+          <input type="password" id="regPass" placeholder="Create Password" minlength="4" required />
+          <button type="button" class="toggle-pw" onclick="togglePassword('regPass')">👁</button>
+        </div>
+
+        <button type="submit" class="submit-btn">Create Account →</button>
+      </form>
+
+      <div id="authMsg" class="auth-msg"></div>
+
+      <div class="trust-footer">
+        <span>🛡️ 256-Bit SSL</span>
+        <span>🔒 Local Auth Ready</span>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Second Page: Clean Storefront -->
+  <div class="store-page" id="storePage">
+    <div class="top-bar">
+      <button class="pill-btn" onclick="alert('Server: BD Cloud #1 (Online)')">🌐 সার্ভার • 🇧🇩 BD</button>
+      <div class="pill-balance" id="walletDisplay">৳ 0.00</div>
+      <button class="pill-topup" onclick="openTopupPage()">+ টপ আপ</button>
+      <button class="pill-btn" onclick="logout()">লগআউট</button>
+    </div>
+
+    <section class="hero-banner">
+      <div>
+        <div class="hero-title">FF BD PANLE SHOP</div>
+        <div class="hero-official">OFFICIAL</div>
+        <div class="hero-sub">PREMIUM PANEL STORE • BANGLADESH EDITION</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Third Page: Top-Up Page (bKash & Nagad) -->
+  <div class="topup-page" id="topupPage">
+    <div class="top-bar">
+      <button class="pill-btn" onclick="backToStorePage()">← হোমে ফিরুন</button>
+      <div class="pill-balance" id="walletDisplayTopup">৳ 0.00</div>
+      <button class="pill-btn" onclick="logout()">লগআউট</button>
+    </div>
+
+    <section class="hero-banner">
+      <div class="bd-support-center">
+        <h4>🇧🇩 BANGLADESH PAYMENT SUPPORT</h4>
+        <div class="pay-grid">
+          <div class="pay-badge bkash" id="btnBkash" onclick="selectMethod('bkash')">bKash</div>
+          <div class="pay-badge nagad" id="btnNagad" onclick="selectMethod('nagad')">নগদ</div>
+        </div>
+
+        <!-- bKash Form -->
+        <form class="pay-form-box bkash-theme" id="bkashForm" onsubmit="submitTopup(event, 'bKash')">
+          <div class="merchant-number-row">
+            <div>
+              <div style="font-size:10.5px;color:#94a3b8;">bKash Personal / Send Money:</div>
+              <strong id="bkashMerchantNum">01938185527</strong>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyNumber('01938185527', 'bKash')">কপি</button>
+          </div>
+
+          <label class="topup-label">কাস্টম অ্যামাউন্ট (৳ BDT):</label>
+          <div class="quick-amounts">
+            <button type="button" class="amt-chip" onclick="setAmount('bkash', 100)">৳100</button>
+            <button type="button" class="amt-chip" onclick="setAmount('bkash', 300)">৳300</button>
+            <button type="button" class="amt-chip" onclick="setAmount('bkash', 500)">৳500</button>
+            <button type="button" class="amt-chip" onclick="setAmount('bkash', 1000)">৳1000</button>
+          </div>
+          <input type="number" class="topup-input" id="bkashAmount" placeholder="কত টাকা টপআপ করতে চান? (যেমন: 200)" min="10" required />
+
+          <label class="topup-label">আপনার bKash নাম্বার:</label>
+          <input type="tel" class="topup-input" id="senderBkash" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required />
+
+          <label class="topup-label">Transaction ID (TrxID):</label>
+          <input type="text" class="topup-input" id="bkashTrxId" placeholder="যেমন: AB12CD34EF" minlength="6" required />
+
+          <button type="submit" class="pay-submit">bKash টপআপ কনফার্ম করুন →</button>
+        </form>
+
+        <!-- Nagad Form -->
+        <form class="pay-form-box nagad-theme" id="nagadForm" onsubmit="submitTopup(event, 'Nagad')">
+          <div class="merchant-number-row">
+            <div>
+              <div style="font-size:10.5px;color:#94a3b8;">Nagad Personal / Send Money:</div>
+              <strong id="nagadMerchantNum">01988315012</strong>
+            </div>
+            <button type="button" class="copy-btn" onclick="copyNumber('01988315012', 'Nagad')">কপি</button>
+          </div>
+
+          <label class="topup-label">কাস্টম অ্যামাউন্ট (৳ BDT):</label>
+          <div class="quick-amounts">
+            <button type="button" class="amt-chip" onclick="setAmount('nagad', 100)">৳100</button>
+            <button type="button" class="amt-chip" onclick="setAmount('nagad', 300)">৳300</button>
+            <button type="button" class="amt-chip" onclick="setAmount('nagad', 500)">৳500</button>
+            <button type="button" class="amt-chip" onclick="setAmount('nagad', 1000)">৳1000</button>
+          </div>
+          <input type="number" class="topup-input" id="nagadAmount" placeholder="কত টাকা টপআপ করতে চান? (যেমন: 200)" min="10" required />
+
+          <label class="topup-label">আপনার Nagad নাম্বার:</label>
+          <input type="tel" class="topup-input" id="senderNagad" placeholder="01XXXXXXXXX" pattern="01[3-9][0-9]{8}" required />
+
+          <label class="topup-label">Transaction ID (TrxID):</label>
+          <input type="text" class="topup-input" id="nagadTrxId" placeholder="যেমন: NG12CD34EF" minlength="6" required />
+
+          <button type="submit" class="pay-submit">নগদ টপআপ কনফার্ম করুন →</button>
+        </form>
+
+        <ul class="check-list">
+          <li>Instant Deposit</li>
+          <li>Automatic System</li>
+          <li>24/7 Support</li>
+          <li>Trusted & Secure</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const USERS_KEY = 'ff_bd_users_v1';
+    const REMEMBER_KEY = 'ff_bd_remember_v1';
+    const SESSION_KEY = 'ff_bd_session_v1';
+
+    let balance = 0.00;
+
+    function getUsers() {
+      return JSON.parse(localStorage.getItem(USERS_KEY) || '[]');
+    }
+
+    function saveUsers(users) {
+      localStorage.setItem(USERS_KEY, JSON.stringify(users));
+    }
+
+    function showMsg(text, type) {
+      const el = document.getElementById('authMsg');
+      el.textContent = text;
+      el.className = 'auth-msg ' + type;
+    }
+
+    function triggerSimpleAnim(el) {
+      el.classList.remove('page-enter');
+      void el.offsetWidth;
+      el.classList.add('page-enter');
+    }
+
+    function setTheme(primary, dark, el) {
+      document.documentElement.style.setProperty('--accent', primary);
+      document.documentElement.style.setProperty('--accent-dark', dark);
+      document.documentElement.style.setProperty('--accent-glow', primary + '52');
+      document.documentElement.style.setProperty('--accent-soft', primary + '24');
+      document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+      el.classList.add('active');
+    }
+
+    function switchTab(mode) {
+      const signInBtn = document.getElementById('tabSignIn');
+      const regBtn = document.getElementById('tabRegister');
+      const signInForm = document.getElementById('signInForm');
+      const regForm = document.getElementById('registerForm');
+      document.getElementById('authMsg').className = 'auth-msg';
+
+      if (mode === 'signin') {
+        signInBtn.classList.add('active');
+        regBtn.classList.remove('active');
+        signInForm.classList.remove('hidden');
+        regForm.classList.add('hidden');
+      } else {
+        regBtn.classList.add('active');
+        signInBtn.classList.remove('active');
+        regForm.classList.remove('hidden');
+        signInForm.classList.add('hidden');
+      }
+    }
+
+    function togglePassword(id) {
+      const inp = document.getElementById(id);
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const username = document.getElementById('regUsername').value.trim();
+      const gmail = document.getElementById('regGmail').value.trim().toLowerCase();
+      const password = document.getElementById('regPass').value;
+
+      if (!gmail.endsWith('@gmail.com')) {
+        showMsg('অনুগ্রহ করে একটি বৈধ Gmail ঠিকানা দিন (যেমন: user@gmail.com)।', 'error');
+        return;
+      }
+
+      const users = getUsers();
+      const exists = users.some(
+        u => u.username.toLowerCase() === username.toLowerCase() || u.gmail === gmail
+      );
+
+      if (exists) {
+        showMsg('এই ইউজারনেম বা জিমেইল দিয়ে ইতিমধ্যে অ্যাকাউন্ট আছে। Sign In করুন।', 'error');
+        return;
+      }
+
+      const newUser = { username, gmail, password };
+      users.push(newUser);
+      saveUsers(users);
+      localStorage.setItem(SESSION_KEY, JSON.stringify(newUser));
+      openStorePage();
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const identifier = document.getElementById('loginUser').value.trim().toLowerCase();
+      const password = document.getElementById('loginPass').value;
+      const rememberLater = document.getElementById('rememberMeLater').checked;
+
+      const users = getUsers();
+      const found = users.find(
+        u => (u.username.toLowerCase() === identifier || u.gmail === identifier) && u.password === password
+      );
+
+      if (!found) {
+        showMsg('ভুল ইউজারনেম/জিমেইল বা পাসওয়ার্ড। প্রথমবার এলে Create Account ট্যাবে গিয়ে রেজিস্টার করুন।', 'error');
+        return;
+      }
+
+      if (rememberLater) {
+        localStorage.setItem(REMEMBER_KEY, JSON.stringify({
+          identifier: found.username,
+          password: found.password,
+          savedAt: Date.now()
+        }));
+      } else {
+        localStorage.removeItem(REMEMBER_KEY);
+      }
+
+      localStorage.setItem(SESSION_KEY, JSON.stringify(found));
+      openStorePage();
+    }
+
+    function updateBalanceUI() {
+      const formatted = `৳ ${balance.toFixed(2)}`;
+      document.getElementById('walletDisplay').textContent = formatted;
+      document.getElementById('walletDisplayTopup').textContent = formatted;
+    }
+
+    function openStorePage() {
+      document.getElementById('authShell').classList.add('hidden');
+      document.getElementById('topupPage').style.display = 'none';
+      const store = document.getElementById('storePage');
+      store.style.display = 'block';
+      triggerSimpleAnim(store);
+      updateBalanceUI();
+    }
+
+    function openTopupPage() {
+      document.getElementById('storePage').style.display = 'none';
+      const topup = document.getElementById('topupPage');
+      topup.style.display = 'block';
+      triggerSimpleAnim(topup);
+      updateBalanceUI();
+    }
+
+    function backToStorePage() {
+      document.getElementById('topupPage').style.display = 'none';
+      const store = document.getElementById('storePage');
+      store.style.display = 'block';
+      triggerSimpleAnim(store);
+      updateBalanceUI();
+    }
+
+    function selectMethod(method) {
+      const btnBkash = document.getElementById('btnBkash');
+      const btnNagad = document.getElementById('btnNagad');
+      const bkashForm = document.getElementById('bkashForm');
+      const nagadForm = document.getElementById('nagadForm');
+
+      if (method === 'bkash') {
+        btnBkash.classList.add('active-method');
+        btnNagad.classList.remove('active-method');
+        bkashForm.classList.add('show');
+        nagadForm.classList.remove('show');
+      } else {
+        btnNagad.classList.add('active-method');
+        btnBkash.classList.remove('active-method');
+        nagadForm.classList.add('show');
+        bkashForm.classList.remove('show');
+      }
+    }
+
+    function setAmount(method, val) {
+      if (method === 'bkash') {
+        document.getElementById('bkashAmount').value = val;
+      } else {
+        document.getElementById('nagadAmount').value = val;
+      }
+    }
+
+    function copyNumber(num, label) {
+      navigator.clipboard.writeText(num).then(() => {
+        alert(`${label} নাম্বার কপি হয়েছে: ${num}`);
+      });
+    }
+
+    function submitTopup(e, method) {
+      e.preventDefault();
+      const isBkash = method === 'bKash';
+      const amount = parseFloat(document.getElementById(isBkash ? 'bkashAmount' : 'nagadAmount').value);
+      const sender = document.getElementById(isBkash ? 'senderBkash' : 'senderNagad').value.trim();
+      const trxId = document.getElementById(isBkash ? 'bkashTrxId' : 'nagadTrxId').value.trim();
+
+      if (isNaN(amount) || amount < 10) {
+        alert('সর্বনিম্ন ১০ টাকা টপআপ করতে হবে।');
+        return;
+      }
+
+      balance += amount;
+      updateBalanceUI();
+      document.getElementById(isBkash ? 'bkashForm' : 'nagadForm').reset();
+      alert(`সফল হয়েছে (ডেমো)! ${method} থেকে ৳${amount.toFixed(2)} যোগ হয়েছে।\nনাম্বার: ${sender}\nTrxID: ${trxId}`);
+    }
+
+    function logout() {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById('storePage').style.display = 'none';
+      document.getElementById('topupPage').style.display = 'none';
+      const auth = document.getElementById('authShell');
+      auth.classList.remove('hidden');
+      triggerSimpleAnim(auth);
+      switchTab('signin');
+    }
+
+    (function initRemembered() {
+      const remembered = JSON.parse(localStorage.getItem(REMEMBER_KEY) || 'null');
+      if (remembered) {
+        document.getElementById('loginUser').value = remembered.identifier || '';
+        document.getElementById('loginPass').value = remembered.password || '';
+        document.getElementById('rememberMeLater').checked = true;
+      }
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
+      if (session) {
+        document.getElementById('authShell').classList.add('hidden');
+        document.getElementById('storePage').style.display = 'block';
+        updateBalanceUI();
+      }
+    })();
+
+    // Realistic Snowfall Particle Animation
+    const canvas = document.getElementById('snowCanvas');
+    const ctx = canvas.getContext('2d');
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    const flakes = [];
+    const flakeCount = Math.min(170, Math.floor((width * height) / 9500));
+
+    function createFlake(randomY = true) {
+      const depth = Math.random();
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : -12,
+        r: 0.9 + depth * 3.0,
+        speedY: 0.45 + depth * 1.6,
+        drift: (Math.random() - 0.5) * 0.6,
+        swaySpeed: 0.008 + Math.random() * 0.018,
+        swayAmp: 0.35 + depth * 1.1,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.22 + depth * 0.65
+      };
+    }
+
+    for (let i = 0; i < flakeCount; i++) flakes.push(createFlake(true));
+
+    let windForce = 0;
+    window.addEventListener('mousemove', (e) => {
+      windForce = ((e.clientX / width) - 0.5) * 0.85;
+    });
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < flakes.length; i++) {
+        const f = flakes[i];
+        f.phase += f.swaySpeed;
+        f.x += Math.sin(f.phase) * f.swayAmp + f.drift + windForce * (f.r * 0.25);
+        f.y += f.speedY;
+
+        if (f.y - f.r > height) {
+          flakes[i] = createFlake(false);
+          continue;
+        }
+        if (f.x > width + 20) f.x = -20;
+        if (f.x < -20) f.x = width + 20;
+
+        const grad = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${f.alpha})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSnow);
+    }
+    drawSnow();
+  </script>
+</body>
+</html>
